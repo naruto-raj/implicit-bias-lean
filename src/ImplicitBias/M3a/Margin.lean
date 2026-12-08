@@ -1,8 +1,7 @@
 /-
 # M3a proofs, part 1: basic facts about the margin
 
-Proof work towards `docs/proof-M3a.md`. The statements in `ImplicitBias/Spec/M3a.lean`
-are still a DRAFT; if they change on review, these lemmas may need adjusting.
+Lemmas for the statements in `ImplicitBias/Spec/M3a.lean`; paper proof: `docs/proof-M3a.md`.
 
 The margin `margin z w = min_i (-⟪w, z i⟫)` is a minimum of linear functions of `w`,
 so it is superadditive and positively homogeneous. These are the facts behind

@@ -1,5 +1,6 @@
 import ImplicitBias.Spec.M1
 import ImplicitBias.Spec.M3a
+import ImplicitBias.Spec.M3b
 import ImplicitBias.M1.LS
 import ImplicitBias.M1.NonVacuity
 import ImplicitBias.M1.Rate
@@ -13,5 +14,10 @@ import ImplicitBias.M3a.NonVacuity
 import ImplicitBias.M3a.Loss
 import ImplicitBias.M3a.Descent
 import ImplicitBias.M3a.Direction
+import ImplicitBias.M3b.Loss
+import ImplicitBias.M3b.Descent
+import ImplicitBias.M3b.Direction
+import ImplicitBias.M3b.Gradient
+import ImplicitBias.M3b.NonVacuity
 import ImplicitBias.Check
 import ImplicitBias.Audit

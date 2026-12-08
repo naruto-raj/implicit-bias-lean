@@ -12,6 +12,8 @@ import ImplicitBias.M1.Rate
 import ImplicitBias.M1.Convergence
 import ImplicitBias.M3a.Gradient
 import ImplicitBias.M3a.Direction
+import ImplicitBias.M3b.Gradient
+import ImplicitBias.M3b.Direction
 
 namespace ImplicitBias
 
@@ -25,5 +27,8 @@ namespace ImplicitBias
 #print axioms existsUnique_isMaxMarginDir_proved
 #print axioms m3a_2
 #print axioms m3a_3
+#print axioms m3b_0
+#print axioms m3b_1
+#print axioms m3b_2
 
 end ImplicitBias

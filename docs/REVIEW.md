@@ -11,6 +11,7 @@ SHA-256. Proofs live in separate files and never touch the spec files.
 | M1 (rev 2) | `src/ImplicitBias/Spec/M1.lean` | `7a4d7af296fd2815ad1606c97ecc0c0bb0e37c937c47fada0710469bc322a276` | `7f6783c` | Naveen Raj Govindaraj | 2026-12-08 |
 | M1 (rev 3) | `src/ImplicitBias/Spec/M1.lean` | `30c17cecd8aa5a26fac3fa3c869d28954acfb0617588da5b31152bcc5bec1b2d` | `9375e0d` | Naveen Raj Govindaraj | 2026-12-08 |
 | M3a | `src/ImplicitBias/Spec/M3a.lean` | `12acd43eba67bbdb309fdcac75aebe162b7539da996634ecd8b11eea1a697595` | `5510b60` | Naveen Raj Govindaraj | 2026-12-08 |
+| M3b | `src/ImplicitBias/Spec/M3b.lean` | `bea87a3e134f46d1ac709538ce8b6132346a23a9f36a34420b7400c0fefd6819` | `ab48c41` | Naveen Raj Govindaraj | 2026-12-08 |
 
 The current files match the last row for each milestone: `sha256sum src/ImplicitBias/Spec/*.lean`.
 Commit hashes refer to the development history and are given for the record.
@@ -37,11 +38,20 @@ explicit on every statement. `‖z i‖ ≤ 1` is a normalisation (rescaling the
 `0 < η ≤ 1` matches the step-size condition for the exponential loss. Scope: exponential loss only,
 `w 0 = 0`, no rate.
 
+## M3b
+
+Statements M3b.0–M3b.2 reviewed. Same data convention,
+margin and max-margin direction as M3a, reused from `Spec/M3a.lean`. The logistic loss of a sample is
+`log (1 + exp ⟪w, z i⟫)`; `1 + exp s > 0`, so neither the logarithm nor the division in the gradient meets
+a junk value. Same hypotheses as M3a (`‖z i‖ ≤ 1`, separable, `w 0 = 0`, `0 < η ≤ 1`). Scope: logistic loss
+only, no rate; a special case of Soudry et al. (2018), Theorem 3. Only change at freeze: header word
+DRAFT → frozen.
+
 ## Proof status
 
 This section records machine checks, not a human review of the proofs.
 
-* All frozen statements are proved: M1.0–M1.5 and M3a.0–M3a.3. `src/ImplicitBias/Check.lean` has one
+* Proved: M1.0–M1.5, M3a.0–M3a.3 and M3b.0–M3b.2 (every frozen statement). `src/ImplicitBias/Check.lean` has one
   `example` per statement, so the build fails if a proof stops matching its frozen statement.
 * Axiom audit (`src/ImplicitBias/Audit.lean`): every main theorem depends only on `propext`,
   `Classical.choice` and `Quot.sound`. No `sorryAx`.

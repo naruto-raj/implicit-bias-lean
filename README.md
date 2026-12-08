@@ -7,12 +7,12 @@ classical instances of that fact in Lean 4 + Mathlib, with every statement check
 Gradient descent started at `0` converges to the one with the **smallest norm**, for every step
 size with `η L < 2`, and at the exact linear rate `(1 − ημ)ᵏ` when `η L ≤ 1`.
 
-**2. Separable classification (M3a, main result).** Gradient descent from `w₀ = 0` with constant
-step `0 < η ≤ 1` on the exponential loss, over linearly separable data with `‖xᵢ‖ ≤ 1`, drives the
-loss to `0` and converges **in direction** to the ℓ₂ max-margin (hard-margin SVM) separator, for
-**every** separable dataset.
+**2. Separable classification (M3a and M3b, main result).** Gradient descent from `w₀ = 0` with
+constant step `0 < η ≤ 1` on the exponential loss (M3a) or the logistic loss (M3b), over linearly
+separable data with `‖xᵢ‖ ≤ 1`, drives the loss to `0` and converges **in direction** to the ℓ₂
+max-margin (hard-margin SVM) separator, for **every** separable dataset.
 
-A 73-second visual explanation is in [`docs/explainer.mp4`](docs/explainer.mp4).
+A 90-second visual explanation is in [`docs/explainer.mp4`](docs/explainer.mp4).
 
 ## The statements
 
@@ -32,6 +32,9 @@ separate from their proofs. They were reviewed and frozen by a human before any 
 | M3a.1 | On separable data the max-margin direction `ū` exists and is unique |
 | M3a.2 | Under the hypotheses above, the loss along gradient descent tends to `0` |
 | M3a.3 | …and `w_t ≠ 0` for `t ≥ 1`, with `w_t / ‖w_t‖ → ū` |
+| M3b.0 | The written-out gradient of the logistic loss is its gradient |
+| M3b.1 | Under the same hypotheses, the logistic loss along gradient descent tends to `0` |
+| M3b.2 | …and `w_t ≠ 0` for `t ≥ 1`, with `w_t / ‖w_t‖ → ū`, for the logistic loss |
 
 ## How to check it
 
@@ -50,27 +53,32 @@ lake build
 * Non-vacuity: [`M1/NonVacuity.lean`](src/ImplicitBias/M1/NonVacuity.lean) and
   [`M3a/NonVacuity.lean`](src/ImplicitBias/M3a/NonVacuity.lean) exhibit concrete data satisfying
   every hypothesis, so neither theorem is true merely because its assumptions contradict each other.
+  [`M3b/NonVacuity.lean`](src/ImplicitBias/M3b/NonVacuity.lean) applies the logistic-loss theorems
+  to the same data.
 * Hypotheses avoid division-by-zero junk values (`η * L ≤ 1`, not `η ≤ 1 / L`; `n ≠ 0` for averages).
 
 ## Explanations
 
 * [`docs/proof-M1.md`](docs/proof-M1.md): the least-squares argument, following the Lean proof.
 * [`docs/proof-M3a.md`](docs/proof-M3a.md): the max-margin argument, following the Lean proof.
-* [`docs/explainer.mp4`](docs/explainer.mp4): both results animated, from real simulations.
+* [`docs/proof-M3b.md`](docs/proof-M3b.md): the same for the logistic loss, following the Lean proof.
+* [`docs/explainer.mp4`](docs/explainer.mp4): M1, M3a and M3b animated, from real simulations.
 
 ## Scope and novelty
 
 * **M1 is classical** (the Landweber iteration); it is here as groundwork. More general results
   exist in other formal libraries (AutoIP; Tau Ceti has a finite-dimensional Moore–Penrose inverse;
   optlib proves linear rates for strongly convex functions).
-* **M3a is not the full theorem of Soudry et al. (2018):** exponential loss only, initialisation at
-  `0`, `‖xᵢ‖ ≤ 1` (a normalisation: rescaling the data does not change `ū`), and no rate or
-  `ŵ log t + ρ(t)` characterisation. The argument is in the spirit of Soudry et al. and of Ji and
-  Telgarsky (ALT 2021), but was not derived from or compared line by line with their papers.
-* To our knowledge this is the first machine-checked proof of directional convergence to the
+* **M3a and M3b are not the full theorem of Soudry et al. (2018):** the exponential loss and the
+  logistic loss only (not the general class of exponential-tail losses), initialisation at `0`,
+  step size `0 < η ≤ 1`, `‖xᵢ‖ ≤ 1` (a normalisation: rescaling the data does not change `ū`), and
+  no rate or `ŵ log t + ρ(t)` characterisation. The arguments are in the spirit of Soudry et al. and
+  of Ji and Telgarsky (ALT 2021), but were not derived from or compared line by line with their papers.
+* To our knowledge these are the first machine-checked proofs of directional convergence to the
   max-margin solution, based on a literature and code search on 2026-12-08 (including Tau Ceti,
-  `openai/math` and `facebookresearch/atlas-lean`; the last lists the logistic-loss version as an
-  open roadmap item).
+  `openai/math` and `facebookresearch/atlas-lean` at commit 85cea44; the last lists the general
+  exponential-tail version as a roadmap item with no Lean proof attached). atlas-lean is an automated
+  pipeline that changes daily, so this statement can go out of date at any time.
 
 Related formal work: optlib, the Isabelle AFP entry *First-Order Methods for Smooth Convex
 Optimization*, AutoIP, Tau Ceti, atlas-lean, lean-rademacher, NTK-Lean.
@@ -81,6 +89,7 @@ Optimization*, AutoIP, Tau Ceti, atlas-lean, lean-rademacher, NTK-Lean.
 src/ImplicitBias/Spec/    frozen statements (no proofs)
 src/ImplicitBias/M1/      least-squares proofs
 src/ImplicitBias/M3a/     max-margin proofs
+src/ImplicitBias/M3b/     max-margin proofs, logistic loss
 src/ImplicitBias/Check.lean, Audit.lean
 docs/                     paper proofs, statement review log, explainer video
 ```

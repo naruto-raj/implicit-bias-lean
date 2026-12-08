@@ -5,7 +5,7 @@ Each `example` below says "this statement from `ImplicitBias/Spec/` is proved". 
 stops matching its statement, this file stops compiling and the build fails.
 
 Proved: M1.0, M1.1, M1.2, M1.3, M1.4, M1.5 (all of M1), M3a.0, M3a.1, M3a.2, M3a.3
-(all of M3a).
+(all of M3a), M3b.0, M3b.1, M3b.2 (all of M3b).
 -/
 import ImplicitBias.M1.LS
 import ImplicitBias.M1.Rate
@@ -14,6 +14,9 @@ import ImplicitBias.M3a.Existence
 import ImplicitBias.M3a.Gradient
 import ImplicitBias.M3a.Descent
 import ImplicitBias.M3a.Direction
+import ImplicitBias.M3b.Descent
+import ImplicitBias.M3b.Direction
+import ImplicitBias.M3b.Gradient
 
 namespace ImplicitBias
 
@@ -50,6 +53,12 @@ example (z : Fin n → V) : M3a_1 z :=
 example (z : Fin n → V) : M3a_2 z := m3a_2 z
 
 example (z : Fin n → V) : M3a_3 z := m3a_3 z
+
+example (z : Fin n → V) : M3b_0 z := m3b_0 z
+
+example (z : Fin n → V) : M3b_1 z := m3b_1 z
+
+example (z : Fin n → V) : M3b_2 z := m3b_2 z
 
 end M3a
 
