@@ -1,0 +1,17 @@
+import ImplicitBias.Spec.M1
+import ImplicitBias.Spec.M3a
+import ImplicitBias.M1.LS
+import ImplicitBias.M1.NonVacuity
+import ImplicitBias.M1.Rate
+import ImplicitBias.M1.Convergence
+import ImplicitBias.M3a.Margin
+import ImplicitBias.M3a.MaxMargin
+import ImplicitBias.M3a.LemmaA
+import ImplicitBias.M3a.Existence
+import ImplicitBias.M3a.Gradient
+import ImplicitBias.M3a.NonVacuity
+import ImplicitBias.M3a.Loss
+import ImplicitBias.M3a.Descent
+import ImplicitBias.M3a.Direction
+import ImplicitBias.Check
+import ImplicitBias.Audit
