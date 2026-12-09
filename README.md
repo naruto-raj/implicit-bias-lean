@@ -12,7 +12,9 @@ constant step `0 < η ≤ 1` on the exponential loss (M3a) or the logistic loss 
 separable data with `‖xᵢ‖ ≤ 1`, drives the loss to `0` and converges **in direction** to the ℓ₂
 max-margin (hard-margin SVM) separator, for **every** separable dataset.
 
-A 90-second visual explanation is in [`docs/explainer.mp4`](docs/explainer.mp4).
+A 90-second visual explanation (also in [`docs/explainer.mp4`](docs/explainer.mp4)):
+
+https://github.com/user-attachments/assets/6aabae93-e5ad-47a9-a2c3-d597cc7cf4ac
 
 ## The statements
 
