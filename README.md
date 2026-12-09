@@ -96,15 +96,17 @@ src/ImplicitBias/Check.lean, Audit.lean
 docs/                     paper proofs, statement review log, explainer video
 ```
 
-## Authorship and AI use
+## How it was built
 
-Maintained by Naveen Raj Govindaraj, who chose the project and reviewed and froze every statement in
-`src/ImplicitBias/Spec/`.
+<p align="center"><img src="docs/architecture.png" alt="You review and freeze the statements; Claude drafts or repairs proofs; Lean builds and checks them. Failures return the error log to Claude; passing builds go to you for approval, then to main." width="640"></p>
 
-The Lean proofs, the paper proofs in `docs/` and most of this README were drafted with an AI
-assistant (Claude, by Anthropic). Each proof was accepted only after a full `lake build`, so their
-correctness rests on Lean's kernel, not on the assistant or the maintainer. The proofs have not been
-reviewed line by line by a human; the statements have.
+Maintained by Naveen Raj Govindaraj, who chose the project, reviewed and froze every statement in
+`src/ImplicitBias/Spec/` (SHA-256 recorded in `docs/REVIEW.md`) and approved every merge.
+
+The Lean proofs, the paper proofs in `docs/` and most of this README were drafted with an AI assistant
+(Claude, by Anthropic). A proof was accepted only when the full `lake build` passed, so correctness rests
+on Lean's kernel, not on the assistant or the maintainer. The proofs have not been reviewed line by line
+by a human; the statements have.
 
 ## Licence
 
