@@ -12,9 +12,9 @@ constant step `0 < η ≤ 1` on the exponential loss (M3a) or the logistic loss 
 separable data with `‖xᵢ‖ ≤ 1`, drives the loss to `0` and converges **in direction** to the ℓ₂
 max-margin (hard-margin SVM) separator, for **every** separable dataset.
 
-A 90-second visual explanation (also in [`docs/explainer.mp4`](docs/explainer.mp4)):
+A 99-second visual explanation (also in [`docs/explainer.mp4`](docs/explainer.mp4)):
 
-https://github.com/user-attachments/assets/6aabae93-e5ad-47a9-a2c3-d597cc7cf4ac
+https://github.com/user-attachments/assets/5af7f2af-fb9d-43d4-8a24-9bde416c25af
 
 ## The statements
 
@@ -64,7 +64,7 @@ lake build
 * [`docs/proof-M1.md`](docs/proof-M1.md): the least-squares argument, following the Lean proof.
 * [`docs/proof-M3a.md`](docs/proof-M3a.md): the max-margin argument, following the Lean proof.
 * [`docs/proof-M3b.md`](docs/proof-M3b.md): the same for the logistic loss, following the Lean proof.
-* [`docs/explainer.mp4`](docs/explainer.mp4): M1, M3a and M3b animated, from real simulations.
+* [`docs/explainer.mp4`](docs/explainer.mp4): M1, M3a and M3b animated from real simulations, plus how it was built.
 
 ## Scope and novelty
 
