@@ -32,6 +32,24 @@ import ImplicitBias.M3h.Direction
 import ImplicitBias.M3i.Rates
 import ImplicitBias.M3j.Certificate
 import ImplicitBias.M3j.Ray
+import ImplicitBias.M3k.Duality
+import ImplicitBias.M3l.Loss
+import ImplicitBias.M3l.Growth
+import ImplicitBias.M3l.Remainder
+import ImplicitBias.M3m.Static
+import ImplicitBias.M3m.Dynamic
+import ImplicitBias.M3m.Main
+import ImplicitBias.M3n.Tail
+import ImplicitBias.M3n.Rates
+import ImplicitBias.M3n.Growth
+import ImplicitBias.M3n.Remainder
+import ImplicitBias.M3n.Corollaries
+import ImplicitBias.M3o.Main
+import ImplicitBias.M3p.Main
+import ImplicitBias.M3q.Logistic
+import ImplicitBias.M3q.Descent
+import ImplicitBias.M3q.Main
+import ImplicitBias.M3q.Corollaries
 
 namespace ImplicitBias
 
@@ -83,5 +101,36 @@ namespace ImplicitBias
 #print axioms m3j_0
 #print axioms m3j_1
 #print axioms m3j_2
+#print axioms m3k_0
+#print axioms m3k_1
+#print axioms m3l_0
+#print axioms m3l_1
+#print axioms m3l_2
+#print axioms m3l_3
+#print axioms m3l_4
+#print axioms m3m_0
+#print axioms m3m_1
+#print axioms m3m_2
+#print axioms m3m_3
+#print axioms m3n_0
+#print axioms m3n_1
+#print axioms m3n_2
+#print axioms m3n_3
+#print axioms m3n_4
+#print axioms m3n_5
+#print axioms m3n_6
+#print axioms m3o_0
+#print axioms m3o_1
+#print axioms m3o_2
+#print axioms m3p_0
+#print axioms m3p_1
+#print axioms m3p_2
+#print axioms m3p_3
+#print axioms m3q_0
+#print axioms m3q_1
+#print axioms m3q_2
+#print axioms m3q_3
+#print axioms m3q_4
+#print axioms m3q_5
 
 end ImplicitBias

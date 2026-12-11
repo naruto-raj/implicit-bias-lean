@@ -20,6 +20,13 @@ SHA-256. Proofs live in separate files and never touch the spec files.
 | M3h | `src/ImplicitBias/Spec/M3h.lean` | `60185de0ac649081f1ec46381124d4a70002aac46b091890a8365610c7fcc141` | `5b12e4f` | Naveen Raj Govindaraj | 2026-12-09 |
 | M3i | `src/ImplicitBias/Spec/M3i.lean` | `b13fbe3d6a1c19199ec7170724d35313030eeaf050422fcb6dcc44e41ad477dc` | `7a7988d` | Naveen Raj Govindaraj | 2026-12-09 |
 | M3j | `src/ImplicitBias/Spec/M3j.lean` | `f78ae9a3b2d66db03b2a40fce459bd37a36701b22a7780f6b13d3ec0fad033ea` | `ecb1f33` | Naveen Raj Govindaraj | 2026-12-09 |
+| M3k | `src/ImplicitBias/Spec/M3k.lean` | `c9b47e18eafb6f7b72616da5c8fdae1631313b511019f0642a9c91d9d1cb77e9` | `011367a` | Naveen Raj Govindaraj | 2026-12-09 |
+| M3l | `src/ImplicitBias/Spec/M3l.lean` | `dcf53d1735150ea7c452fc53445668f21b73181eaafc1714e92aeccccbb90be3` | `2443914` | Naveen Raj Govindaraj | 2026-12-09 |
+| M3m | `src/ImplicitBias/Spec/M3m.lean` | `9dd053a056aeb1a5edd562b02b5b0dcafdf4652a3763a5218c147418b787321f` | `d27c13a` | Naveen Raj Govindaraj | 2026-12-09 |
+| M3n | `src/ImplicitBias/Spec/M3n.lean` | `e238fc128f18b4a950e3febf33410fab1c5a219885de0444364d06f29907d9cc` | `0dd43ac` | Naveen Raj Govindaraj | 2026-12-10 |
+| M3o | `src/ImplicitBias/Spec/M3o.lean` | `e913efce4c258e47551b2390393491b9ebeef0818ea6e622a2664092bceeee1f` | `76fa22c` | Naveen Raj Govindaraj | 2026-12-10 |
+| M3p | `src/ImplicitBias/Spec/M3p.lean` | `ec7232a1795627cbfb207e01b28ec4fcd5e564fa90f2bbcac47e5ee46bd4ae3c` | `97bbf78` | Naveen Raj Govindaraj | 2026-12-10 |
+| M3q | `src/ImplicitBias/Spec/M3q.lean` | `d6c6aa11fb42d8386bb6268909aaf26ce0e2798371ebf9dbeae09f104515be03` | `da00607` | Naveen Raj Govindaraj | 2026-12-10 |
 
 The current files match the last row for each milestone: `sha256sum src/ImplicitBias/Spec/*.lean`.
 Commit hashes refer to the development history and are given for the record.
@@ -153,17 +160,167 @@ description `w t = ŵ log t + ρ t`; exponential loss from `0`. Required with th
 example on the two-sample data of `M3a/NonVacuity.lean` with an explicit certificate and `κ = 1`.
 Only change at freeze: header words → "frozen".
 
+## M3k
+
+Statements M3k.0 and M3k.1 reviewed and approved as written. No new definitions. M3k.0: on separable
+data a max-margin direction `u₀` has weights `α i ≥ 0` with `u₀ = -∑ i, α i • z i` and
+`α i * (-⟪u₀, z i⟫ - margin z u₀) = 0`; the conclusion is in the same form as the weight hypotheses of
+M3j. M3k.1: any such weights satisfy the product `(∑ i, α i) * margin z u₀ = 1`. Review points: nearest
+point of the compact convex set spanned by the support vectors to `γ u₀`, then a small perturbation of
+`u₀` contradicting maximality; needs `γ > 0` (separable) and a nonempty set of support vectors (finite
+`n ≥ 1`); no finite dimension needed. Scope accepted as stated: existence only, no uniqueness, no
+positivity on every support vector; `κ` stays a hypothesis of M3j; nothing about gradient descent.
+Only change at freeze: header words → "frozen".
+
+## M3l
+
+Statements M3l.0 to M3l.4 reviewed and accepted as written. No new definitions. Setting of M3a, M3i and
+M3j (exponential loss from `0`, `‖z i‖ ≤ 1`, `0 < η ≤ 1`), all bounds for `t ≥ 1` and written as products.
+M3l.0: `γ² ≤ 5 t · R (w t)`. M3l.1 and M3l.2: `γ ⟪w t, u₀⟫` and `γ ‖w t‖` are within a constant of `log t`.
+M3l.3: with the certificate and `κ > 0` of M3j, `γ • w t - log t • u₀` is bounded. M3l.4: `γ⁻¹ • u₀` is the
+hard-margin SVM solution. Decision at review: M3l.3 keeps the `κ` hypothesis of M3j in its strong form (all
+`v` orthogonal to `u₀`); the weaker form (`v` in the span of the data) is a later, separate generalisation.
+Scope accepted as stated: bounded remainder only, no limit, no `log log t` case, no other losses.
+Only change at freeze: header words → "frozen".
+
+## M3m
+
+Statements M3m.0 to M3m.3 reviewed and accepted as written. New definitions: `IsSupportVector` (sample at
+margin exactly `γ`), `InSupportSpan` (linear combination of support vectors, explicit coefficients),
+`OrthToSupport` (orthogonal to every support vector). M3m.0: weights `≥ 0` that are positive on every
+support vector give `κ > 0` on the span of the support vectors. M3m.1: the part of `w t - ⟪w t, u₀⟫ u₀`
+inside that span is bounded, with the constant of M3j.1. M3m.2: for all separable data the part of `w t`
+orthogonal to the support vectors is bounded. M3m.3: with a dual certificate positive on every support
+vector, `γ • w t - log t • u₀` is bounded for `t ≥ 1`. Review points: the reading of Soudry et al. (Theorem 3
+with Theorem 9, Lemma 12, Theorem 4) was checked against the PDF via an automated reading of Theorems 3, 4
+and Lemma 12 (not line by line), and matches; positivity alone is the
+hypothesis (no spanning, no linear independence); the bound `D` in M3m.2 and M3m.3 is asserted to exist
+and is not explicit, which is accepted. Scope accepted as stated: no limit of the remainder, no
+"almost all datasets", no `log log t` case, exponential loss from `0` only.
+Only change at freeze: header words → "frozen".
+
+## M3n
+
+Statements M3n.0 to M3n.6 reviewed and accepted as written. One new definition: `HasTightExpTail`,
+Definition 2 of Soudry et al. (2018) in the paper's variable `u = -s`. It was checked against the PDF via
+an automated reading (not line by line): six positive constants, strict `u > u₊` and `u > u₋`, applied to
+minus the derivative (Assumption 3), and the paper assumes `a = c = 1` by rescaling; the encoding matches.
+M3n.0: `exp` and the logistic loss satisfy it. M3n.1 to M3n.3: for a loss in `IsTailLoss` (M3g), on
+separable data with `‖z i‖ ≤ 1`, from any `w₀` and any `η > 0`, if the loss tends to zero along gradient
+descent then `t · R (w t)` is between two positive constants, `γ ⟪w t, u₀⟫` and `γ ‖w t‖` are within a
+constant of `log t`, and with a dual certificate positive on every support vector `γ • w t - log t • u₀` is
+bounded, all for `t ≥ 1`. M3n.4 to M3n.6: the same conclusion under the step conditions of M3f (logistic,
+`η * L < 8`), M3h (`η * β < 2`) and M3c (exponential, `η * expLoss z w₀ ≤ 1`). Decisions at review: the
+scope is accepted, namely the class is `IsTailLoss` (tail exponent 1 in effect) and Definition 2 is only
+stated; general exponents `μ₊, μ₋ > 0` are a later milestone (M3q, after M3p) and M3n stays unchanged then;
+constants that are asserted to exist and are not explicit are accepted, as in M3m. Scope accepted as
+stated: no limit of the remainder, no "almost all datasets", no `log log t` case, `‖z i‖ ≤ 1`.
+Only change at freeze: header word DRAFT → frozen.
+
+## M3o
+
+Statements M3o.0 to M3o.2 reviewed and accepted as written. No new definitions. "Almost every" is Mathlib's
+`∀ᵐ` for `volume` on `Fin n → V`: the product over the samples of the Lebesgue measure of `V` (normalised by
+an orthonormal basis), with `[MeasurableSpace V] [BorelSpace V]` explicit. M3o.0: for almost every dataset,
+if it is separable then every dual certificate of the max-margin direction is positive on every support
+vector. M3o.1 and M3o.2: for almost every dataset, the conclusions of M3n.4 (logistic loss, `η * L < 8`) and
+M3n.6 (exponential loss, `η * expLoss z w₀ ≤ 1`) with no hypothesis on certificates. The exceptional set
+depends only on the dataset: `u₀`, `α`, `L`, `w₀`, `η` are quantified inside `∀ᵐ`; the norm bound and
+separability are hypotheses inside `∀ᵐ`, not a restriction of the measure. Review points: the proof plan
+(`docs/proof-M3o.md`) was checked, Steps 1 and 3 by hand. Decisions at review: M3o.0 is stated for every
+certificate, not for some; no statement for M3n.5 is needed; the translation from almost every signed
+dataset `z` to almost every `x` for every labelling stays unformalised. Scope accepted as stated: only the
+positivity part of the paper's Lemma 12 as we read it (not the bound on the number of support vectors, not
+uniqueness of the dual variables); nothing about the exceptional set.
+Only change at freeze: header word DRAFT → frozen.
+
+## M3p
+
+Statements M3p.0 to M3p.3 reviewed and accepted as written. No new definitions. M3p.0: for a loss in
+`IsTailLoss` (M3g), on separable data with `‖z i‖ ≤ 1`, from any `w₀` and any `η > 0`, if the loss tends to
+zero along gradient descent then there is `D` with `‖γ • w t - log t • u₀‖ ≤ D * (1 + log (log t))` for all
+`t ≥ 3`, with no hypothesis on dual certificates. M3p.1 to M3p.3: the same conclusion under the step
+conditions of M3n.4 (logistic, `η * L < 8`), M3n.5 (`η * β < 2`) and M3n.6 (exponential,
+`η * expLoss z w₀ ≤ 1`). The bound is stated for `t ≥ 3`, where `log (log t) > 0`, so no junk value of
+`Real.log` is used. Review points: the proof plan (`docs/proof-M3p.md`) was checked step by step (Steps 1 to
+5, including the perturbation argument in Step 2 and the bound for `1 / (t (log t)²)` in Step 4). Decisions at
+review: Theorem 13 of Soudry et al. (2018) as we read it (the expansion with iterated logarithms over a
+nested sequence of max-margin problems) is not stated and is not planned: it is the paper's proof technique,
+not a claim of Theorem 3. Scope accepted as stated: an upper bound only, nothing about sharpness; the proof
+is not the paper's; loss class, `‖z i‖ ≤ 1` and step sizes are those of M3n (general tail exponents are M3q).
+Only change at freeze: header word DRAFT → frozen.
+
+## M3q
+
+Statements M3q.0 to M3q.5 reviewed and accepted as written. One new definition: `IsSmoothTailLoss`, our
+reading of Assumptions 2 and 3 of Soudry et al. (2018) in the variable `s = -u`: `φ' s` is the derivative
+of `φ`, `φ > 0`, `φ' > 0`, `φ → 0` at `-∞`, the quadratic upper bound `φ (s + δ) ≤ φ s + φ' s δ + (β/2) δ²`,
+`φ'` bounded below by a positive constant on every half-line `[S, ∞)`, and `u ↦ φ' (-u)` has a tight
+exponential tail (`HasTightExpTail`, any exponents `μ₊, μ₋ > 0`). Step sizes `η · β · L < 2` with `L` as
+in M3f; no normalisation of the data. M3q.0: the logistic loss is in the class. M3q.1: the loss tends to
+zero. M3q.2: `‖(a γ) • w t - log t • u₀‖ ≤ D (1 + log (log t))` for `t ≥ 3`, every separable dataset.
+M3q.3: bounded under a certificate positive on every support vector. M3q.4: bounded for almost every
+dataset. M3q.5: `w t / ‖w t‖ → u₀`. Review points: the proof plan (`docs/proof-M3q.md`) was checked
+(Step A: the convex function on `W` is coercive, so a minimiser exists and gives (A) without linear
+independence; Step B has the structure of M3p Step 4). Comparison with the paper's class, as we read it:
+the quadratic bound is weaker than a `β`-Lipschitz derivative (the class is wider there); the condition
+"`φ'` bounded below on every `[S, ∞)`" is narrower than the paper's `lim_{u → -∞} ℓ'(u) ≠ 0` together
+with monotonicity: it excludes losses whose derivative vanishes at some finite point (a flat spot), which
+the paper's monotone, non-increasing loss allows. Standard losses (logistic and similar) are not affected.
+Scope accepted as stated: the exponential loss is not in the class (M3n to M3p cover it); nothing about the
+limit of the remainder (Theorem 4), sharpness, or the nested expansion (Theorem 13); average loss; M3q.4
+for signed samples as in M3o. The paper was read through an automated reading of the PDF, not line by line.
+Only change at freeze: header word DRAFT → frozen.
+
 ## Proof status
 
 This section records machine checks, not a human review of the proofs.
 
-* Proved: M1.0–M1.5, M3a.0–M3a.3, M3b.0–M3b.2, M3c.0–M3c.6, M3d.0–M3d.3, M3e.0–M3e.3, M3f.0–M3f.2, M3g.0–M3g.5, M3h.0–M3h.3, M3i.0–M3i.3 and M3j.0–M3j.2 (every frozen statement). `src/ImplicitBias/Check.lean` has one
+* Proved: M1.0–M1.5, M3a.0–M3a.3, M3b.0–M3b.2, M3c.0–M3c.6, M3d.0–M3d.3, M3e.0–M3e.3, M3f.0–M3f.2, M3g.0–M3g.5, M3h.0–M3h.3, M3i.0–M3i.3, M3j.0–M3j.2, M3k.0–M3k.1, M3l.0–M3l.4, M3m.0–M3m.3, M3n.0–M3n.6, M3o.0–M3o.2, M3p.0–M3p.3 and M3q.0–M3q.5 (every frozen statement). `src/ImplicitBias/Check.lean` has one
   `example` per statement, so the build fails if a proof stops matching its frozen statement.
+* M3k.0 was proved by a shorter route than the one sketched in the M3k review note above: the point of
+  smallest norm in the convex hull of all `-z i`, with no restriction to support vectors and no
+  perturbation step (`docs/proof-M3k.md`). The statement is unchanged. A corollary is in
+  `src/ImplicitBias/M3k/Corollary.lean`; it is a consequence of M3j.2 and M3k, not a frozen statement.
 * Non-vacuity for the later milestones: `src/ImplicitBias/M3b/NonVacuity.lean` (M3b),
   `src/ImplicitBias/M3d/NonVacuity.lean` (M3c from a nonzero starting point; M3d with `B = 2`),
   `src/ImplicitBias/M3g/NonVacuity.lean` (M3g, for the loss `exp s + log(1 + exp s)`),
   `src/ImplicitBias/M3h/NonVacuity.lean` (M3h, for `log(1 + exp(s - 1)) + log(1 + exp s)` from `w₀ = 0`) and
-  `src/ImplicitBias/M3j/NonVacuity.lean` (M3j, an explicit certificate with `κ = 1` on the two-sample data).
+  `src/ImplicitBias/M3j/NonVacuity.lean` (M3j, an explicit certificate with `κ = 1` on the two-sample data);
+  also `src/ImplicitBias/M3k/NonVacuity.lean` (M3k and its corollary, same data and weights).
+  Also `src/ImplicitBias/M3l/NonVacuity.lean` and `src/ImplicitBias/M3l/Example.lean` (M3l, same data, `κ = 1`).
+  Also `src/ImplicitBias/M3m/NonVacuity.lean` and `src/ImplicitBias/M3m/Example.lean` (M3m, on data where the
+  `κ` hypothesis of M3l.3 is proved to fail).
+  Also `src/ImplicitBias/M3n/NonVacuity.lean` (M3n.4: logistic loss on the same data, with `w₀ ≠ 0` and `η = 2`).
+  Also `src/ImplicitBias/M3o/NonVacuity.lean` (M3o: the separable datasets with `‖z i‖ ≤ 1` have positive measure).
+  Also `src/ImplicitBias/M3p/NonVacuity.lean` (M3p: two support vectors, no certificate positive on both, so the
+  hypothesis of M3n.3 fails; the hypotheses of M3p.3 hold).
+  Also `src/ImplicitBias/M3q/NonVacuity.lean` (M3q: the loss `log(1 + e^s) + (2/3) log(1 + e^{3s/2})` is in
+  `IsSmoothTailLoss` with `μ₊ = μ₋ = 1/2 < 1` and is proved not to be an `IsTailLoss` for any constants, so
+  M3n and M3p do not apply to it; with the two-sample data, `L = 1` and `η = 1` the hypotheses of M3q.2 hold).
+* The M3l proofs follow the reviewed plan in `docs/proof-M3l.md` without deviation.
+* The M3m proofs follow the reviewed plan in `docs/proof-M3m.md`, with two small deviations recorded there
+  (neither affects a statement). The bound `D` of M3m.2 and M3m.3 is shown to exist and is not explicit.
+* The M3n proofs follow the reviewed plan in `docs/proof-M3n.md`; Step 5 uses both monotone functions, as
+  planned. In Step 7 the comparison with `exp` is applied below a fixed tail point `s₀ = ⟪w_T, z 0⟫` taken at
+  a restart step `T`. No statement is affected. The constants of M3n.1 to M3n.6 are shown to exist and are
+  not explicit.
+* The M3o proofs follow the reviewed plan in `docs/proof-M3o.md`, with three details: the simplex is a set
+  defined in the repository and proved compact there (Mathlib's `stdSimplex` is deprecated in the pinned
+  version); in Step 5 every slice is shown to be null, not only almost every slice; and a helper
+  `insertSample` fixes the type of `Fin.insertNth`. No statement is affected.
+* The M3p proofs follow the reviewed plan in `docs/proof-M3p.md`, with two details: Steps 1 and 2 are one
+  induction on the number of indices where the certificate vanishes (a certificate either has the direction of
+  Step 2 or can be replaced by one with strictly larger support), instead of first building a certificate with
+  the largest support; and the non-vacuity example uses two samples, not the three of the plan's numerical
+  check. The proofs were written before the example. No statement is affected. `D` is not explicit.
+* The M3q proofs follow the reviewed plan in `docs/proof-M3q.md`, with three details: M3q.2 and M3q.3 come
+  from one lemma (`exists_rem_bound`), with the direction `v` of the M3p certificate for M3q.2 and `v = 0`
+  for M3q.3; in Step B the `log log t` contribution of a sample that is not a support vector is absorbed into
+  `t^{δ/(2γ)}`, so every error term is `O(t^{-(1+θ)} + 1/(t log² t))` with
+  `θ = min(μ₊/a, 2μ₋/a, δ/(2γ))`; and the remainder bound covers the whole remainder (the part in the span of
+  the positive-weight samples through the shift `w̃` of Step A), so no growth estimate of M3n is needed.
+  No statement is affected. The constants of M3q.2 to M3q.4 are shown to exist and are not explicit.
 * Axiom audit (`src/ImplicitBias/Audit.lean`): every main theorem depends only on `propext`,
   `Classical.choice` and `Quot.sound`. No `sorryAx`.
 * Non-vacuity examples: `src/ImplicitBias/M1/NonVacuity.lean` and `src/ImplicitBias/M3a/NonVacuity.lean`.

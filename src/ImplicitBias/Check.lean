@@ -37,6 +37,24 @@ import ImplicitBias.M3h.Direction
 import ImplicitBias.M3i.Rates
 import ImplicitBias.M3j.Certificate
 import ImplicitBias.M3j.Ray
+import ImplicitBias.M3k.Duality
+import ImplicitBias.M3l.Loss
+import ImplicitBias.M3l.Growth
+import ImplicitBias.M3l.Remainder
+import ImplicitBias.M3m.Static
+import ImplicitBias.M3m.Dynamic
+import ImplicitBias.M3m.Main
+import ImplicitBias.M3n.Tail
+import ImplicitBias.M3n.Rates
+import ImplicitBias.M3n.Growth
+import ImplicitBias.M3n.Remainder
+import ImplicitBias.M3n.Corollaries
+import ImplicitBias.M3o.Main
+import ImplicitBias.M3p.Main
+import ImplicitBias.M3q.Logistic
+import ImplicitBias.M3q.Descent
+import ImplicitBias.M3q.Main
+import ImplicitBias.M3q.Corollaries
 
 namespace ImplicitBias
 
@@ -149,6 +167,72 @@ example (z : Fin n → V) : M3j_0 z := m3j_0 z
 example (z : Fin n → V) : M3j_1 z := m3j_1 z
 
 example (z : Fin n → V) : M3j_2 z := m3j_2 z
+
+example (z : Fin n → V) : M3k_0 z := m3k_0 z
+
+example (z : Fin n → V) : M3k_1 z := m3k_1 z
+
+example (z : Fin n → V) : M3l_0 z := m3l_0 z
+
+example (z : Fin n → V) : M3l_1 z := m3l_1 z
+
+example (z : Fin n → V) : M3l_2 z := m3l_2 z
+
+example (z : Fin n → V) : M3l_3 z := m3l_3 z
+
+example (z : Fin n → V) : M3l_4 z := m3l_4 z
+
+example (z : Fin n → V) : M3m_0 z := m3m_0 z
+
+example (z : Fin n → V) : M3m_1 z := m3m_1 z
+
+example (z : Fin n → V) : M3m_2 z := m3m_2 z
+
+example (z : Fin n → V) : M3m_3 z := m3m_3 z
+
+example : M3n_0 := m3n_0
+
+example (z : Fin n → V) : M3n_1 z := m3n_1 z
+
+example (z : Fin n → V) : M3n_2 z := m3n_2 z
+
+example (z : Fin n → V) : M3n_3 z := m3n_3 z
+
+example (z : Fin n → V) : M3n_4 z := m3n_4 z
+
+example (z : Fin n → V) : M3n_5 z := m3n_5 z
+
+example (z : Fin n → V) : M3n_6 z := m3n_6 z
+
+example (W : Type*) [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [MeasurableSpace W] [BorelSpace W] (m : ℕ) [NeZero m] : M3o_0 W m := m3o_0 W m
+
+example (W : Type*) [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [MeasurableSpace W] [BorelSpace W] (m : ℕ) [NeZero m] : M3o_1 W m := m3o_1 W m
+
+example (W : Type*) [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [MeasurableSpace W] [BorelSpace W] (m : ℕ) [NeZero m] : M3o_2 W m := m3o_2 W m
+
+example (z : Fin n → V) : M3p_0 z := m3p_0 z
+
+example (z : Fin n → V) : M3p_1 z := m3p_1 z
+
+example (z : Fin n → V) : M3p_2 z := m3p_2 z
+
+example (z : Fin n → V) : M3p_3 z := m3p_3 z
+
+example : M3q_0 := m3q_0
+
+example (z : Fin n → V) : M3q_1 z := m3q_1 z
+
+example (z : Fin n → V) : M3q_2 z := m3q_2 z
+
+example (z : Fin n → V) : M3q_3 z := m3q_3 z
+
+example (W : Type*) [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [MeasurableSpace W] [BorelSpace W] (m : ℕ) [NeZero m] : M3q_4 W m := m3q_4 W m
+
+example (z : Fin n → V) : M3q_5 z := m3q_5 z
 
 end M3a
 
